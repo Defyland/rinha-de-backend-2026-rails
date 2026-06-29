@@ -5,27 +5,26 @@
 - Base primaria:
   working tree atual, `README.md`, `Gemfile`, `Dockerfile`,
   `.github/workflows/ci.yml`, `app/controllers/ready_controller.rb`,
-  `app/controllers/fraud_scores_controller.rb` e
-  `test/integration/bootstrap_contract_test.rb`.
+  `app/controllers/fraud_scores_controller.rb`, `lib/fraud_scoring/*` e
+  `test/`.
 
 ## O que o historico nao prova
 
-- Nao ha implementacao do desafio para provar throughput, latencia ou correcao.
-- Nao ha contrato real de `POST /fraud-score`.
-- Nao ha benchmark, vetor ou topologia final de submissao.
+- Nao ha benchmark serio com `references.json.gz`.
+- Nao ha indexacao vetorial pronta para a competicao.
+- Nao ha branch `submission` nem score oficial.
 
 ## 1. Objetivo do projeto
 
-O objetivo atual deste repo nao e ensinar a solucao da Rinha; e ensinar a
-disciplina de manter um bootstrap Rails pequeno, operavel e honesto antes de
-entender as restricoes completas.
+O objetivo atual deste repo e ensinar o contrato oficial da Rinha 2026 em Rails
+sem pular direto para arquitetura de competicao.
 
 Ao terminar esta leitura, o leitor deve conseguir:
 
-- listar o que ja foi preparado;
-- subir e testar a superficie bootstrap;
-- listar o que ainda esta totalmente em aberto;
-- explicar por que a proxima etapa correta e arquitetura, nao feature fake.
+- explicar as 14 dimensoes do vetor;
+- localizar o boundary entre payload, vetorizacao e score;
+- subir a API e validar o contrato HTTP;
+- listar com honestidade o que ainda falta para competir.
 
 ## 2. Como ler o repositorio primeiro
 
@@ -38,9 +37,8 @@ Ao terminar esta leitura, o leitor deve conseguir:
 ## 3. Historia disponivel
 
 - O repo ja tem um commit de baseline e um loop pequeno de melhoria.
-- O bootstrap agora sobe HTTP sem depender de banco.
-- `README.md`, os controllers e o teste de integracao concentram a maior parte
-  da evidencia util desta fase.
+- O repo continua sem banco, mas agora responde `POST /fraud-score`.
+- `lib/fraud_scoring` concentra a maior parte da evidencia tecnica desta fase.
 
 ## 4. Decisoes provisorias ja visiveis
 
@@ -48,9 +46,9 @@ Ao terminar esta leitura, o leitor deve conseguir:
   pro: mantem o repo operavel sem fingir persistencia.
   contra: algumas decisoes definitivas de dados ficam explicitamente adiadas.
 
-- Placeholder explicito em `/fraud-score`:
-  pro: evita fingir prontidao competitiva.
-  contra: ainda nao valida o contrato real do desafio.
+- KNN exato com dataset pequeno por default:
+  pro: deixa o contrato oficial auditavel e barato de rodar.
+  contra: nao prova latencia nem readiness competitiva.
 
 ## 5. Comandos de terminal que um specialist usaria aqui
 
@@ -58,11 +56,13 @@ Ao terminar esta leitura, o leitor deve conseguir:
 git status --short
 cat README.md
 bin/rails routes
+bin/rails test
+bin/rails zeitwerk:check
 bin/ci
 ```
 
 ## 6. Proximas perguntas
 
-- Qual boundary separa score sincrono de indexacao vetorial?
-- O que precisa viver no processo HTTP e o que pode virar worker?
-- Rails ainda faz sentido depois de ler o enunciado inteiro?
+- Qual estrategia de indexacao torna Rails defensavel no budget oficial?
+- Vale preprocessar `references.json.gz` para um formato mais barato?
+- Este repo deve continuar como study asset ou perseguir uma branch `submission`?

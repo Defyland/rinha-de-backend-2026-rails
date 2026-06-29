@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+target_dir="${1:-tmp/rinha-official}"
+base_url="https://raw.githubusercontent.com/zanfranceschi/rinha-de-backend-2026/main/resources"
+
+mkdir -p "${target_dir}"
+
+curl -fsSL "${base_url}/references.json.gz" -o "${target_dir}/references.json.gz"
+curl -fsSL "${base_url}/example-payloads.json" -o "${target_dir}/example-payloads.json"
+
+printf 'Downloaded official Rinha resources to %s\n' "${target_dir}"
